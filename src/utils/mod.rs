@@ -72,7 +72,7 @@ impl Url {
     ///Fails if url is not starting with ASCII alpha character or too big.
     pub fn parse(inner: compact_str::CompactString) -> Option<Self> {
         let value = inner.as_str();
-        if !value.starts_with(|ch: char| ch.is_ascii_alphabetic()) || value.len() > u16::MAX as usize {
+        if !value.starts_with(|ch: char| ch.is_alphanumeric()) || value.len() > u16::MAX as usize {
             return None;
         }
 

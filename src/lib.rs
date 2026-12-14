@@ -1,3 +1,5 @@
+#![allow(clippy::style)]
+
 #[cfg(debug_assertions)]
 macro_rules! unreach {
     () => {
