@@ -16,7 +16,12 @@ pub fn rustls_config() -> &'static Arc<rustls::ClientConfig> {
             roots: webpki_roots::TLS_SERVER_ROOTS.to_vec()
         };
 
-        Arc::new(rustls::ClientConfig::builder().with_root_certificates(certs).with_no_client_auth())
+        let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
+        Arc::new(
+            rustls::ClientConfig::builder_with_provider(provider).with_protocol_versions(rustls::ALL_VERSIONS).unwrap()
+                                                                 .with_root_certificates(certs)
+                                                                 .with_no_client_auth()
+        )
     })
 }
 

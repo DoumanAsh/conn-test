@@ -1,6 +1,6 @@
 [package]
 name = "conn-test"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.95"
 description = "Connectivity testing utility"
@@ -40,6 +40,7 @@ default-features = false
 [dependencies.rustls]
 version = "0.23"
 default-features = false
+features = ["aws-lc-rs", "tls12"]
 
 [dependencies.webpki-roots]
 version = "1"
